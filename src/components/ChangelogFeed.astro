@@ -1,9 +1,20 @@
 ---
-import changelogData from '../data/changelog.json';
+import changelogDataVn from '../data/changelog.json';
+import changelogDataEn from '../data/changelog-en.json';
 import { Badge } from '@astrojs/starlight/components';
+
+const lang = Astro.currentLocale || 'vi';
+const isEn = lang === 'en';
+const changelogData = isEn ? changelogDataEn : changelogDataVn;
 
 // Convert changelog object to sorted array (newest first)
 const versions = Object.entries(changelogData).reverse();
+
+const labels = {
+  latest: isEn ? 'Latest' : 'Bản mới nhất',
+  official: isEn ? 'Official' : 'Chính thức',
+  beta: 'BETA'
+};
 ---
 
 <div class="changelog-feed">
@@ -12,9 +23,11 @@ const versions = Object.entries(changelogData).reverse();
       <div class="version-header">
         <div class="version-title-group">
           <h3>{data.title}</h3>
-          {index === 0 && <Badge text="Bản mới nhất" variant="tip" />}
-          {versionKey.includes('BETA') && <Badge text="BETA" variant="caution" />}
-          {versionKey.includes('Chính thức') && index !== 0 && <Badge text="Chính thức" variant="note" />}
+          {index === 0 && <Badge text={labels.latest} variant="tip" />}
+          {versionKey.includes('BETA') && <Badge text={labels.beta} variant="caution" />}
+          {(versionKey.includes('Chính thức') || versionKey.includes('Official')) && index !== 0 && (
+            <Badge text={labels.official} variant="note" />
+          )}
         </div>
         <div class="version-meta">
           <span class="meta-label">{data.version_label}:</span>

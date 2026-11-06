@@ -148,5 +148,20 @@
         ],
         "version_label": "THÔNG TIN PHIÊN BẢN",
         "version_value": "v1.0.6 Chính thức"
+    },
+    "v1.0.7 Chính thức": {
+        "title": "HYPERLIS - Nhật ký thay đổi v1.0.7 Chính thức",
+        "summary_title": "TÓM TẮT PHÁT HÀNH",
+        "content": [
+            "Chỉnh sửa giao diện Dashboard, Quản lý bản quyền, UWP Apps ",
+            "Cập nhật thuật toán Tối ưu mới cho Gaming",
+            "Cập nhật và bổ sung thêm tính năng mới cho WSAP",
+            "Tối ưu lại toàn bộ thuật toán trong WSAP, khắc phục một số lỗi còn tồn đọng, hỗ trợ đầy đủ: Unattend và Driver.",
+            "Chỉnh sửa lại thuật toán WSAP: Tự động phát hiện Bitlocker và Secure Boot",
+            "Chỉnh sửa lại thuật toán của UWP Apps",
+            "Sửa lỗi thuật toán tối ưu cho Gaming làm đen nền Explorer trên Windows 25H2, 26H2 gây lag máy"
+        ],
+        "version_label": "THÔNG TIN PHIÊN BẢN",
+        "version_value": "v1.0.7 Chính thức"
     }
 }

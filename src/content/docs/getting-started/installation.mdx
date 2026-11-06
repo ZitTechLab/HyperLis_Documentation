@@ -3,31 +3,90 @@ title: Tải & Cài đặt HyperLis
 description: Hướng dẫn tải về, cài đặt và xác thực bản quyền sử dụng phần mềm HyperLis.
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps, Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Screenshot from '../../../components/Screenshot.astro';
 
-## 1. Hình ảnh giao diện
+## 1. Liên kết tải xuống HyperLis
+
+Chọn một trong các nguồn tải dưới đây để tải về phiên bản HyperLis phù hợp nhất với bạn:
+
+<CardGrid>
+  <LinkCard
+    title="📦 GitHub Releases (Bản mới nhất)"
+    description="Tải bản phát hành chính thức mới nhất từ kênh Release của HyperLis trên GitHub."
+    href="https://github.com/ZitTechLab/HyperLis/releases"
+    target="_blank"
+  />
+  <LinkCard
+    title="⚡ Google Drive (Tốc độ cao)"
+    description="Liên kết tải trực tiếp dự phòng tốc độ cao từ thư mục Google Drive của tác giả."
+    href="https://drive.google.com/drive/folders/1agx-pB_cPTwq1A5SkAJ8poLPgUffohw_?usp=sharing"
+    target="_blank"
+  />
+</CardGrid>
+
+### ⚠️ Gói môi trường chạy .NET 9 (Dành cho máy thiếu .NET)
+
+<Aside type="caution" title="Lưu ý khi mở ứng dụng không lên">
+Nếu máy tính của bạn đã tải về và cài đặt HyperLis nhưng **nhấp vào biểu tượng không mở lên được (không có phản hồi)**, nguyên nhân là do hệ thống **chưa cài đặt Microsoft .NET 9 Desktop Runtime**. Vui lòng tải và cài đặt gói bổ trợ bên dưới:
+</Aside>
+
+<CardGrid>
+  <LinkCard
+    title="🔧 .NET 9 Desktop Runtime (x64) — Tải trực tiếp"
+    description="Gói cài đặt chính thức từ Microsoft (.exe) dành riêng cho Windows 64-bit."
+    href="https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe"
+    target="_blank"
+  />
+  <LinkCard
+    title="🌐 Trang chủ Microsoft .NET 9"
+    description="Xem thêm thông tin và các gói tùy chọn khác trên cổng chính thức của Microsoft."
+    href="https://dotnet.microsoft.com/download/dotnet/9.0"
+    target="_blank"
+  />
+</CardGrid>
+
+---
+
+## 2. Hình ảnh giao diện
 
 <Screenshot 
   src="/images/hyperlis/getting-started/dashboard-01.png" 
   alt="Giao diện tab Bắt đầu"
 />
 
-## 2. Yêu cầu hệ thống
+---
 
-* **Hệ điều hành**: Windows 10 (64-bit) hoặc Windows 11 (64-bit).
-* **Quyền thực thi**: Quyền Quản trị viên (Administrator).
-* **Kết nối Internet**: Cần thiết khi tải ứng dụng và cập nhật.
+## 3. Yêu cầu hệ thống
 
-## 3. Hướng dẫn cài đặt
+* **Hệ điều hành**: Windows 10 (64-bit) từ build 1809 trở lên hoặc Windows 11 (64-bit).
+* **Môi trường chạy**: **Microsoft .NET 9.0 Desktop Runtime (x64)** (nếu thiếu có thể tải ở mục 1 phía trên).
+* **Quyền thực thi**: Quyền Quản trị viên (**Administrator**) để có thể thực hiện tinh chỉnh và tối ưu hệ thống.
+* **Kết nối Internet**: Cần thiết khi tải ứng dụng, cập nhật và cài đặt phần mềm tự động.
+
+---
+
+## 4. Hướng dẫn cài đặt chi tiết
 
 <Steps>
-1. Tải bản dựng HyperLis mới nhất từ Facebook của [Zịt's Tech Lab](https://www.facebook.com/ZitTechLab).
-2. Mở tệp cài đặt có tên `HyperLis_Setup_v1.x.x.exe`.
-3. Nếu có hộp thoại UAC (User Account Control) xuất hiện, chọn **Yes** để cấp quyền Quản trị viên cho phần mềm.
-4. Chọn **Next** để tiếp tục cài đặt.
-5. Chọn **Next** để tiếp tục với đường dẫn cài đặt mặc định `C:\Program Files (x86)\HyperLis\`.
-6. Chọn **Create a desktop shortcut** nếu muốn tạo biểu tượng ở desktop, chọn **Next** để tiếp tục.
-7. Chọn **Install** để bắt đầu cài đặt.
-8. Chờ cho đến khi quá trình cài đặt hoàn tất, sau đó nhấn **Finish** để đóng trình cài đặt.
+1. **Tải bộ cài đặt**: Chọn tải file cài đặt từ [GitHub Releases](https://github.com/ZitTechLab/HyperLis/releases) hoặc [Google Drive](https://drive.google.com/drive/folders/1agx-pB_cPTwq1A5SkAJ8poLPgUffohw_?usp=sharing) ở mục 1.
+2. **Khởi chạy tệp cài đặt**: Mở tệp cài đặt có tên định dạng `HyperLis_Setup_v...exe`.
+3. **Vượt qua SmartScreen (nếu có)**: Nếu Windows hiển thị thông báo *Windows protected your PC*, hãy bấm **More info** (Thông tin khác) và chọn **Run anyway** (Vẫn chạy).
+4. **Cấp quyền Quản trị viên (UAC)**: Khi hộp thoại *User Account Control* xuất hiện, chọn **Yes** để cấp quyền quản trị cho bộ cài đặt.
+5. **Chọn thư mục cài đặt**: Chọn **Next** để sử dụng đường dẫn cài đặt mặc định `C:\Program Files (x86)\HyperLis\` (hoặc chọn thư mục khác tùy ý).
+6. **Tạo lối tắt Desktop**: Đánh dấu chọn **Create a desktop shortcut** để tạo biểu tượng HyperLis ngoài màn hình chính, sau đó chọn **Next**.
+7. **Bắt đầu cài đặt**: Chọn **Install** để tiến trình thiết lập diễn ra tự động.
+8. **Hoàn tất**: Chờ quá trình cài đặt kết thúc, sau đó nhấn **Finish** để khởi chạy HyperLis.
 </Steps>
+
+---
+
+## 5. Xử lý sự cố thường gặp (Troubleshooting)
+
+### 1. Nhấp đúp vào icon HyperLis nhưng ứng dụng không mở lên
+* **Nguyên nhân**: Hệ thống của bạn thiếu thư viện chạy **Microsoft .NET 9 Desktop Runtime**.
+* **Khắc phục**: Tải và cài đặt gói [.NET 9 Desktop Runtime (x64)](https://aka.ms/dotnet/9.0/windowsdesktop-runtime-win-x64.exe) từ Microsoft. Sau khi cài xong, mở lại HyperLis là có thể sử dụng bình thường.
+
+### 2. Cảnh báo bảo mật từ Windows Defender hoặc phần mềm diệt virus
+* **Giải thích**: HyperLis là bộ công cụ can thiệp sâu để tối ưu Windows (chỉnh sửa Services, Registry, tinh chỉnh hệ thống). Vì vậy, một số trình bảo mật có thể cảnh báo giả (*False Positive*).
+* **Cam kết**: HyperLis là phần mềm hoàn toàn sạch, mã nguồn mở trên GitHub, không thu thập dữ liệu cá nhân (*No Telemetry*), an toàn và minh bạch 100%. Bạn có thể an tâm thêm HyperLis vào danh sách an toàn (*Whitelist / Exclusions*) của phần mềm diệt virus.
