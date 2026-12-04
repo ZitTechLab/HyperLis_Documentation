@@ -1,85 +1,255 @@
 ---
 title: Cài đặt Windows tự động (WSAP)
-description: Giao thức cài đặt Windows tự động trực tiếp trên máy tính mà không cần sử dụng USB Boot.
+description: Giao thức và thuật toán WSAP (Windows Setup Automatic Protocol) do Lê Minh Đức — Zịt's Tech Lab sáng tạo và phát triển (ra mắt lần đầu 14/03/2026 trong HyperLis v1.0.0), cho phép cài đặt Windows tự động không cần USB Boot.
+head:
+  - tag: meta
+    attrs:
+      name: author
+      content: Lê Minh Đức (Zịt's Tech Lab)
+  - tag: meta
+    attrs:
+      name: creator
+      content: Zịt's Tech Lab
+  - tag: meta
+    attrs:
+      name: keywords
+      content: WSAP, Windows Setup Automatic Protocol, Zịt's Tech Lab, Lê Minh Đức, HyperLis, cài Windows không cần USB, Thu hồi ổ X, HyperLis Autounattend
+  - tag: meta
+    attrs:
+      property: og:title
+      content: WSAP (Windows Setup Automatic Protocol) — Phát triển bởi Zịt's Tech Lab
+  - tag: meta
+    attrs:
+      property: og:description
+      content: WSAP (Windows Setup Automatic Protocol) là giao thức và thuật toán cài đặt Windows tự động không cần USB Boot do Lê Minh Đức (Zịt's Tech Lab) sáng tạo, ra mắt lần đầu ngày 14/03/2026 trong HyperLis v1.0.0.
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: |
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "WSAP (Windows Setup Automatic Protocol) — Giao thức cài đặt Windows tự động phát triển bởi Zịt's Tech Lab",
+        "alternativeHeadline": "Cài đặt Windows tự động (WSAP) trong HyperLis",
+        "description": "WSAP (Windows Setup Automatic Protocol) là giao thức và thuật toán cài đặt Windows tự động trực tiếp không cần USB Boot, được sáng tạo và phát triển bởi Lê Minh Đức (Zịt's Tech Lab), ra mắt lần đầu ngày 14/03/2026 trong HyperLis v1.0.0.",
+        "datePublished": "2026-03-14",
+        "dateModified": "2026-12-04",
+        "inLanguage": "vi",
+        "author": {
+          "@type": "Person",
+          "name": "Lê Minh Đức",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Zịt's Tech Lab",
+            "url": "https://zittechlab.com/"
+          }
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Zịt's Tech Lab",
+          "url": "https://zittechlab.com/",
+          "sameAs": [
+            "https://github.com/ZitTechLab/HyperLis",
+            "https://www.facebook.com/ZitTechLab/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Zịt's Tech Lab",
+          "url": "https://zittechlab.com/"
+        },
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "WSAP (Windows Setup Automatic Protocol)",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Windows 10, Windows 11",
+          "isPartOf": {
+            "@type": "SoftwareApplication",
+            "name": "HyperLis",
+            "url": "https://github.com/ZitTechLab/HyperLis"
+          },
+          "creator": {
+            "@type": "Organization",
+            "name": "Zịt's Tech Lab",
+            "url": "https://zittechlab.com/"
+          },
+          "datePublished": "2026-03-14",
+          "license": "https://github.com/ZitTechLab/HyperLis/blob/main/LICENSE.md"
+        }
+      }
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Steps, Aside } from '@astrojs/starlight/components';
 import Screenshot from '../../../components/Screenshot.astro';
 
-## 1. Hình ảnh giao diện
+**WSAP (Windows Setup Automatic Protocol)** là giao thức và thuật toán cài đặt hoặc cài lại Windows tự động trực tiếp trên máy tính mà **không cần sử dụng USB Boot**, được nghiên cứu, đặt tên và phát triển bởi **Lê Minh Đức (Zịt's Tech Lab)**, tích hợp chính thức trong phần mềm **HyperLis** từ phiên bản **v1.0.0** (ra mắt lần đầu ngày **14/03/2026**).
+
+<Aside type="note" title="Nguồn gốc chính thức & Bản quyền tên gọi WSAP — Zịt's Tech Lab">
+* **Tên gọi chính thức:** **WSAP** (*Windows Setup Automatic Protocol*) — được đặt tên và công bố lần đầu bởi **Lê Minh Đức / Zịt's Tech Lab** vào ngày **14/03/2026** trong **HyperLis v1.0.0 Chính thức**.
+* **Tác giả & Đơn vị phát triển:** **Lê Minh Đức** — **Zịt's Tech Lab** ([Website](https://zittechlab.com/) · [GitHub chính thức](https://github.com/ZitTechLab/HyperLis) · [Fanpage Zịt's Tech Lab](https://www.facebook.com/ZitTechLab/)).
+* **Giấy phép bảo vệ:** Mã nguồn triển khai WSAP, tài liệu và tên gọi đặc trưng trong HyperLis được phân phối theo giấy phép **HyperLis Source-Available License v1.0 (HSAL-1.0)** — nghiêm cấm hành vi sao chép mã nguồn, gắn nhãn lại (*rebranding*) hoặc khai thác tên gọi/quy trình WSAP của HyperLis cho mục đích thương mại, trục lợi trái phép khi chưa có văn bản chấp thuận từ **Zịt's Tech Lab**.
+</Aside>
+
+---
+
+## Tổng quan về Giao thức & Thuật toán WSAP (Zịt's Tech Lab)
+
+Khác với phương pháp cài Windows thủ công qua USB Boot hay chỉ gọi lệnh giải nén đơn lẻ, **WSAP (Windows Setup Automatic Protocol)** là một quy trình khép kín do **Zịt's Tech Lab** thiết kế riêng nhằm tự động hóa toàn bộ khâu chuẩn bị và triển khai hệ điều hành ngay trên ổ cứng hiện tại:
+
+1. **Kiểm tra an toàn cấu trúc ổ đĩa:** Tự động nhận diện bảng phân vùng `GPT` / `MBR`, kiểm tra ổ đĩa chuẩn **Basic** (chặn và cảnh báo nếu gặp **Dynamic Disk**), đồng thời rà soát các điều kiện như *BitLocker* và *Secure Boot* để tránh lỗi mất dữ liệu hoặc kẹt khởi động.
+2. **Cơ chế phân vùng đệm `X:` & Nạp môi trường cài đặt tự động:** Tự động chuẩn bị môi trường cài đặt Windows trực tiếp từ tệp ISO gốc (đọc `install.wim` / `install.esd`), cấu hình Boot Manager / phân vùng EFI và tạo mục khởi động tạm thời mà không cần USB rời.
+3. **Tích hợp Driver & Hệ thống tối ưu 2 tầng (*HyperLis Autounattend* / *Tùy chọn bổ sung*):** Cho phép nạp sẵn Driver phần cứng, tệp `autounattend.xml` từ [**Unattend Studio**](/unattend-studio/unattend-studio/) hoặc kích hoạt gói **HyperLis Autounattend** độc quyền của **Zịt's Tech Lab**.
+4. **Cơ chế "Thu hồi ổ X" (Reclaim Drive X):** Tiện ích đặc trưng của WSAP giúp dọn dẹp phân vùng đệm tạm thời và gộp trả lại trọn vẹn dung lượng về ổ đĩa gốc sau khi cài đặt Windows hoàn tất.
+
+<Aside type="caution" title="Lưu ý & Điều kiện bắt buộc trước khi thực hiện">
+* **Tắt Secure Boot & BitLocker:** Đảm bảo đã tắt Secure Boot trong BIOS/UEFI và tắt mã hóa BitLocker trên các phân vùng quan trọng trước khi cài đặt.
+* **Sao lưu dữ liệu cá nhân:** Khi bật tùy chọn định dạng phân vùng đích, toàn bộ dữ liệu trên phân vùng cài đặt Windows (thường là ổ `C:`) sẽ bị xóa sạch. Hãy sao lưu dữ liệu sang phân vùng khác hoặc ổ đĩa ngoài.
+* **Tính tương thích tệp ISO:** Hoạt động ổn định nhất với bộ cài Windows 10 / Windows 11 nguyên bản từ Microsoft.
+* **Định dạng ổ đĩa:** Chỉ hỗ trợ ổ đĩa dạng **Cơ bản (Basic)**. Nếu ổ đĩa là dạng **Động (Dynamic)**, WSAP sẽ hiển thị cảnh báo và không cho phép cài đặt trực tiếp.
+</Aside>
+
+---
+
+## Bước 1: Chuẩn bị (Preparation)
 
 <Screenshot 
   src="/images/hyperlis/wsap/wsap-01.png" 
-  alt="Giao diện tab WSAP"
+  alt="Giao diện WSAP Bước 1 - Chuẩn bị ổ đĩa và phân vùng trong HyperLis" 
+  caption="Bước 1: Chọn ổ đĩa đích, phân vùng EFI/Boot, tệp ISO, Driver và HyperLis Autounattend"
 />
 
-## 2. Lưu ý & Điều kiện
+### 1. Chọn ổ đĩa đích & Xem thông tin phân vùng
+* **Choose Your Hard Disk (Chọn ổ đĩa):** Liệt kê toàn bộ ổ cứng vật lý đang gắn trên máy (ví dụ: `Disk 1: ... (477 GB)`).
+* **Partition Information (Thông tin phân vùng):** Hiển thị chi tiết từng phân vùng trên ổ đĩa đã chọn gồm:
+  * **Partition ID**: Thứ tự phân vùng (`Partition 1`, `Partition 2`,...).
+  * **Type**: Loại phân vùng (*System*, *Reserved*, *Primary*, *Recovery*).
+  * **Size**: Dung lượng của từng phân vùng.
+  * **Style**: Chuẩn bảng phân vùng (`GPT` hoặc `MBR`).
+  * **File System**: Định dạng hệ thống tệp (`FAT32`, `NTFS`,...).
+  * **Drive**: Ký tự ổ đĩa đang gắn trên Windows (`C`, `D`, `E`,...).
+  * **Info**: Trạng thái nhận diện đặc biệt (*System*, *Boot*, *Hidden*,...).
+* **Nút "Thu hồi ổ X" (Reclaim Drive X):** Tiện ích độc quyền trong quy trình WSAP hỗ trợ dọn dẹp và thu hồi lại phân vùng tạm thời phát sinh sau khi bạn đã hoàn tất cài lại Windows bằng WSAP, gộp dung lượng trả về cho ổ đĩa ban đầu.
+* **Choose the System / EFI Partition:** Chọn phân vùng hệ thống/EFI dùng để lưu các tệp tin khởi động của Windows (thường là `Partition 1: System` ở chuẩn GPT).
+* **Choose the Boot Partition:** Chọn phân vùng đích sẽ cài đặt hệ điều hành Windows mới lên đó (thường là ổ `C:` hiện tại).
 
-Trước khi bắt đầu quy trình cài đặt, người dùng cần kiểm tra và nắm rõ các khuyến nghị quan trọng để đảm bảo quá trình diễn ra an toàn, thuận lợi:
+### 2. Chọn tệp ISO & Phiên bản Windows
+* **Đường dẫn tệp ISO:** Nhấn **Browse** để chọn tệp `.iso` cài đặt Windows 10 hoặc Windows 11 đã lưu sẵn trên máy.
+* **Select Windows Edition:** Phần mềm tự động đọc cấu trúc `install.wim` / `install.esd` trong ISO và liệt kê đầy đủ các phiên bản (*Windows 11 Home*, *Windows 11 Pro*,...) để bạn chọn đúng phiên bản phù hợp với bản quyền của mình.
 
-* **Tắt Secure Boot:** Đảm bảo tính năng Secure Boot đã được tắt trong cấu hình BIOS hoặc UEFI của bo mạch chủ trước khi thực hiện.
-* **Chủ động sao lưu dữ liệu:** Toàn bộ dữ liệu cá nhân trên phân vùng cài đặt hệ điều hành sẽ được làm sạch trong quá trình cài đặt. Hãy sao lưu các tệp tin quan trọng sang ổ đĩa khác hoặc thiết bị lưu trữ ngoài.
-* **Tính tương thích của tệp cài đặt:** Tính năng hoạt động tối ưu và ổn định nhất đối với các tệp tin cài đặt Windows nguyên bản từ Microsoft. Các bản cài đặt đã qua chỉnh sửa sâu có thể gặp vấn đề về tính tương thích.
-* **Loại ổ đĩa áp dụng:** Tính năng chỉ hỗ trợ trên các ổ đĩa dạng Cơ bản. Trường hợp ổ đĩa ở định dạng Động, phần mềm sẽ hiển thị cảnh báo yêu cầu sử dụng phương pháp cài đặt truyền thống.
+### 3. Tích hợp Driver & Tệp Unattend (Tùy chọn)
+* **Select driver:** Nhấn **Browse** để chọn thư mục chứa bộ trình điều khiển phần cứng dự phòng (Wi-Fi, LAN, Intel RST/VMD, âm thanh...) nạp sẵn vào bộ cài. Có thể để trống nếu muốn cài driver sau.
+* **Select file Unattend:** Nếu bạn đã tạo sẵn tệp cấu hình tự động từ [**Unattend Studio**](/unattend-studio/unattend-studio/) hoặc từ nguồn khác, nhấn **Browse** để nạp tệp `.xml` / `.json`.
 
-## 3. Chọn ổ đĩa đích & Phân vùng
+### 4. Tính năng mới: Sử dụng HyperLis Autounattend
 
-### Chọn ổ cứng
-* **Danh sách ổ đĩa:** Chọn hiển thị toàn bộ các ổ cứng vật lý đang kết nối với máy tính, kèm thông tin mã hiệu và số thứ tự ổ đĩa. Người dùng nhấp chọn đúng ổ cứng dự định cài đặt Windows lên đó.
+Ngay bên dưới ô chọn tệp Unattend là tùy chọn **Sử dụng HyperLis Autounattend** (`Use HyperLis Autounattend`) do **Zịt's Tech Lab** biên soạn sẵn. Khi đánh dấu chọn mục này, HyperLis sẽ hiển thị bảng thông tin chi tiết các tối ưu được áp dụng tự động trong quá trình cài Windows:
 
-### Thông tin phân vùng
-* Hiển thị chi tiết cấu trúc phân vùng hiện tại của ổ cứng đã chọn, bao gồm:
-  * **ID:** Thứ tự nhận diện phân vùng trên ổ đĩa.
-  * **Loại:** Phân loại phân vùng (như phân vùng hệ thống, phân vùng dữ liệu chính, phân vùng phục hồi).
-  * **Dung lượng:** Kích thước chi tiết của từng phân vùng.
-  * **Chuẩn:** Chuẩn cấu trúc bảng phân vùng của ổ đĩa.
-  * **Định dạng:** Hệ thống tệp tin của phân vùng.
-  * **Ký tự:** Ký tự ổ đĩa được gán trong Windows.
-  * **Thông tin:** Các nhãn hoặc trạng thái nhận diện đặc biệt *(Như phân vùng Boot, Hidden, System,...)*.
+<Screenshot 
+  src="/images/hyperlis/wsap/wsap-02.png" 
+  alt="HyperLis Autounattend Details - Trải nghiệm OOBE & Gỡ Bloatware"
+/>
+<Screenshot 
+  src="/images/hyperlis/wsap/wsap-03.png" 
+  alt="HyperLis Autounattend Details - Tối ưu Hiệu năng & Giao diện"
+/>
+<Screenshot 
+  src="/images/hyperlis/wsap/wsap-04.png" 
+  alt="HyperLis Autounattend Details - Tối ưu Gaming & Bảo mật"
+/>
 
-### Chọn phân vùng Hệ thống hoặc EFI
-* Chọn phân vùng hệ thống dành riêng cho việc lưu trữ các tệp tin cấu hình khởi động của Windows.
+Gói **HyperLis Autounattend** tích hợp sẵn **6 nhóm tối ưu độc quyền**:
+1. **Trải nghiệm OOBE & Tài khoản:** Bỏ qua các bước hỏi rườm rà (EULA, Wi-Fi, chẩn đoán), bỏ qua ép buộc đăng nhập tài khoản Microsoft (`BypassNRO = 1`), chỉ hỏi bạn nhập tên tài khoản/tên máy theo ý muốn, đồng thời bỏ qua toàn bộ yêu cầu phần cứng Windows 11 (TPM 2.0, Secure Boot, CPU, RAM).
+2. **Gỡ bỏ 45+ Bloatware & App rác:** Loại bỏ hơn 45 ứng dụng UWP dư thừa (*Clipchamp, Cortana, Copilot, Tin tức, Thời tiết, Solitaire, Teams...*), ứng dụng & dịch vụ nền Xbox, Microsoft Edge/WebView (kèm chuyển hướng OpenWebSearch) và OneDrive.
+3. **Tối ưu Hiệu năng & 100+ Dịch vụ:** Kích hoạt sẵn gói nguồn *Ultimate Performance*, bật sẵn *.NET Framework 3.5* offline, tối ưu phân tách `svchost.exe` theo dung lượng RAM thực, chuyển hơn 100 dịch vụ nền sang *Manual/Disabled* và xóa lịch trình Telemetry/CEIP.
+4. **Giao diện & Tiện ích Windows:** Khôi phục menu chuột phải kiểu Windows 10, căn Taskbar sang trái, bật *End Task* trên Taskbar, mở File Explorer thẳng vào *This PC*, hiện đuôi file, khôi phục *Windows Photo Viewer* và thêm *Take Ownership* vào menu chuột phải.
+5. **Tối ưu Gaming & Độ trễ thao tác:** Ưu tiên GPU/CPU cho game (*SystemProfile High Scheduling*), tắt *Xbox GameDVR*, tối ưu độ trễ chuột và tắt gia tốc chuột, tắt *Network Throttling* và tăng tốc quá trình tắt máy.
+6. **Bảo mật, Quyền riêng tư & Dọn dẹp:** Ngăn tự động mã hóa ổ đĩa BitLocker, tắt quảng cáo Start Menu/Settings/Lock Screen, tắt tìm kiếm Bing trong Start, tắt Windows Recall trên Copilot+ PC và tự động xóa `C:\Windows.old` cùng tệp tạm cài đặt sau khi hoàn tất.
 
-### Chọn phân vùng Cài đặt
-* **Chức năng:** Hộp chọn phân vùng đích mà người dùng muốn cài đặt hệ điều hành Windows mới lên đó *(thông thường là phân vùng ổ đĩa hệ thống hiện tại)*.
+<Aside type="note">
+Khi bật **Sử dụng HyperLis Autounattend**, ô chọn tệp Unattend thủ công ở Bước 1 và công tắc **Các tùy chọn bổ sung** ở Bước 2 sẽ tự động bị khóa để tránh xung đột cấu hình.
+</Aside>
 
-## 4. Chọn phiên bản Windows
+---
 
-Khu vực nạp tệp tin nguồn cài đặt hệ điều hành và lựa chọn phiên bản mong muốn.
+## Bước 2: Tùy chỉnh (Customize)
 
-### Đường dẫn tệp ISO
-* **Ô hiển thị đường dẫn:** Chứa đường dẫn đến tệp tin ảnh đĩa cài đặt Windows dạng ISO trên máy.
-* **Nhấn "Chọn tệp"** để duyệt và chọn tệp tin ISO đã tải về trên máy tính.
+Sau khi chọn xong nguồn cài và phân vùng ở Bước 1, nhấn **Tiếp tục →** ở góc dưới bên phải để chuyển sang Bước 2.
 
-### Chọn phiên bản
-* **Danh sách phiên bản:** Tự động đọc và liệt kê toàn bộ các phiên bản hệ điều hành có trong tệp tin cài đặt *(như bản Home, Pro,...)*. Người dùng chỉ cần nhấp chọn phiên bản phù hợp với nhu cầu và giấy phép sử dụng của mình.
+<Screenshot 
+  src="/images/hyperlis/wsap/wsap-05.png" 
+  alt="Giao diện WSAP Bước 2 - Tùy chọn khuyên dùng và công tắc Tùy chọn bổ sung" 
+  caption="Bước 2: Thiết lập các tùy chọn khuyên dùng và bật công tắc Tùy chọn bổ sung"
+/>
 
-## 5. Tích hợp Driver & Tệp cấu hình tự động
+### 1. Khuyên dùng khi sử dụng WSAP (Recommended for WSAP)
+* **Định dạng phân vùng đích (Format target partition):** Xóa sạch phân vùng cài Windows trước khi bung bộ cài mới để tránh xung đột với hệ điều hành cũ *(tắt mặc định để tránh chọn nhầm gây mất dữ liệu)*.
+* **Tự động khởi động lại sau khi chuẩn bị (Auto Restart after preparation):** Tự động reboot máy để bước vào quá trình cài Windows ngay sau khi WSAP chuẩn bị xong bộ cài.
+* **Thêm tùy chọn khởi động vào Boot Menu (Add entries to Boot Menu):** Tạo mục khởi động bộ cài trong Windows Boot Manager.
 
-Tích hợp trình điều khiển cần thiết ngay sau khi cài Windows và nạp tệp cấu hình tự động:
+### 2. Các tùy chọn bổ sung (Additional Options)
+Gạt công tắc **Các tùy chọn bổ sung** (và dùng nút **Mở tất cả / Thu gọn** ở góc phải) để tùy biến chi tiết **6 nhóm cấu hình tự động**:
 
-### Chọn Driver
-* **Ô đường dẫn:** Hiển thị thư mục chứa các tệp tin trình điều khiển phần cứng cần nạp sẵn vào bộ cài.
-* **Nhấn "Chọn tệp"** Mở cửa sổ duyệt thư mục để chọn nơi lưu trữ driver dự phòng (ví dụ như driver Wi-Fi, driver mạng có dây, driver âm thanh).
-* **Lưu ý:** Tùy chọn này không bắt buộc, có thể để trống nếu người dùng có nhu cầu cài đặt driver thủ công sau khi hoàn tất cài đặt Windows.
+<Screenshot 
+  src="/images/hyperlis/wsap/wsap-06.png" 
+  alt="Giao diện WSAP Bước 2 - Chi tiết các nhóm tùy chọn bổ sung" 
+  caption="Chi tiết nhóm Ngôn ngữ & khu vực và Thiết lập cài đặt Windows trong Tùy chọn bổ sung"
+/>
 
-### Chọn tệp cấu hình tự động
-* **Ô đường dẫn:** Hiển thị tệp tin thiết lập cài đặt tự động (hỗ trợ định dạng XML hoặc JSON).
-* **Nút "Chọn tệp":** Duyệt và nạp tệp tin cấu hình đã chuẩn bị từ trước.
-* **Lưu ý:** Có thể để trống nếu người dùng muốn tự tay thiết lập các tùy chọn cá nhân và tài khoản sau khi cài xong.
+1. **Ngôn ngữ & khu vực (Language & Region):**
+   * Thiết lập *Ngôn ngữ hiển thị (Display Language)*, *Định dạng khu vực (Regional Format / Locale)*, *Bố cục bàn phím (Keyboard Layout)*, *Vị trí quốc gia (GeoID)* và *Múi giờ (Time Zone)*.
+   * Tùy chọn *Chọn ngôn ngữ thủ công khi cài Windows* hoặc thêm **ngôn ngữ & bàn phím thứ 2, thứ 3**.
+2. **Thiết lập cài đặt Windows (Windows Setup Options):**
+   * *Bỏ qua câu hỏi quyền riêng tư OOBE*.
+   * *Bỏ qua tài khoản Microsoft (Cài đặt ngoại tuyến)*.
+   * *Bypass yêu cầu phần cứng Win 11 (TPM, RAM, CPU)*.
+   * **Tắt mã hóa BitLocker tự động**: Ngăn Windows tự bật Device Encryption sau khi cài xong.
+   * **Tắt Reserved Storage**: Giải phóng khoảng 7 GB dung lượng phân vùng dự trữ của Windows.
+   * **Tạm dừng cập nhật tự động Windows Update**.
+3. **Tên máy & tài khoản (Computer Name & Accounts):**
+   * Chọn đặt tên máy *Tự động*, *Tự đặt* (tối đa 15 ký tự) hoặc *Nhập khi cài đặt*.
+   * Bật công tắc **Tài khoản cục bộ** để thêm nhiều tài khoản (*Tên đăng nhập, Tên hiển thị, Mật khẩu, Nhóm Administrators/Users*), hỗ trợ *Tự động đăng nhập (AutoLogon)* và *Mã hóa mật khẩu trong tệp autounattend.xml*.
+4. **Tinh chỉnh hệ thống & Giao diện (System Tweaks & Interface):**
+   * 13 tinh chỉnh nhanh Windows 11 (*Menu chuột phải cổ điển, Căn Taskbar trái, Hiện đuôi file, Hiện file ẩn, Tắt tìm kiếm Bing, Hiện End Task, Đường dẫn dài >260 ký tự, Bật RDP, Tắt UAC, Tắt SmartScreen, Tắt Widgets, Tắt Fast Startup, Tắt âm thanh thông báo*).
+   * Tùy chọn *Kiểu tìm kiếm trên Taskbar*, 4 chế độ *Hiệu ứng hình ảnh* (*Mặc định / Đẹp nhất / Hiệu năng / Tùy chỉnh*) và các *Biểu tượng Desktop* (*This PC, Network, User's Files, Recycle Bin, Control Panel, Xóa shortcut Edge*).
+5. **Wi-Fi & kết nối mạng (Wi-Fi & Network):**
+   * Chọn *Cấu hình Wi-Fi trong Windows Setup*, *Bỏ qua cấu hình Wi-Fi*, hoặc *Sử dụng mạng Wi-Fi được chỉ định* (nhập sẵn SSID, chuẩn bảo mật `WPA2-Personal` / `WPA3-Personal` / `Open`, mật khẩu và tùy chọn kết nối SSID ẩn).
+6. **Gỡ ứng dụng cài sẵn (Bloatware Removal):**
+   * Chọn nhanh bằng các preset **An toàn (27 apps)**, **Khuyên dùng (42 apps)**, **Chọn tất cả**, **Bỏ chọn**, hoặc tick thủ công từng ứng dụng UWP *(các mục có nhãn `BETA` là tùy chọn thử nghiệm)*.
 
-## 6. Tùy chọn nâng cao
+> Ngoài ra, ở cột bên phải của Bước 2 và Bước 3 luôn hiển thị bảng **Tóm tắt cấu hình (Configuration Summary)** và **Gợi ý nhanh (Quick Tips)** để bạn theo dõi cảnh báo theo thời gian thực.
 
-Cung cấp các công tắc kích hoạt tính năng tự động hóa và hỗ trợ vượt rào cản phần cứng trong quá trình cài đặt:
+---
 
-* **Định dạng phân vùng đích (Khuyên dùng):** Tự động định dạng sạch sẽ phân vùng được chọn trước khi nạp hệ điều hành mới, đảm bảo loại bỏ hoàn toàn các tệp tin rác và tránh xung đột với phiên bản Windows cũ.
-* **Tự động khởi động lại sau khi chuẩn bị:** Cho phép máy tính tự động khởi động lại ngay khi phần mềm hoàn tất các khâu chuẩn bị để chuyển tiếp trực tiếp vào quá trình cài đặt.
-* **Thêm vào Menu Khởi động:** Tạo thêm một mục tùy chọn bộ cài trong danh sách menu khởi động của máy tính.
-* **Bỏ qua yêu cầu Windows 11:** Loại bỏ các điều kiện kiểm tra phần cứng nghiêm ngặt của Windows 11 *(TPM 2.0, CPU hỗ trợ chính thức, UEFI,...)*, giúp cài đặt trên các dòng máy tính cấu hình đời cũ.
-* **Bỏ qua Tài khoản Microsoft:** Tự động bỏ qua yêu cầu bắt buộc đăng nhập tài khoản Microsoft trong giai đoạn thiết lập ban đầu (OOBE), hỗ trợ tạo nhanh tài khoản người dùng cục bộ (Offline Account) để truy cập ngay vào màn hình chính.
+## Bước 3: Xác nhận & Cài đặt (Confirm & Install)
 
-## 7. Các nút thao tác chính
+<Screenshot 
+  src="/images/hyperlis/wsap/wsap-07.png" 
+  alt="Giao diện WSAP Bước 3 - Xác nhận cấu hình cài đặt" 
+  caption="Bước 3: Đối chiếu 4 thẻ thông tin trước khi nhấn Start để triển khai"
+/>
 
-* **Nút "Bắt đầu":** Khởi chạy quy trình kiểm tra các dữ liệu đầu vào đã thiết lập, hiển thị các bảng thông báo xác nhận rủi ro và bắt đầu giai đoạn chuẩn bị môi trường cài đặt.
-* **Nút "Khởi động lại":** Dành cho trường hợp người dùng không bật tùy chọn tự động khởi động lại; nhấn nút này để khởi động lại máy tính và tiến hành cài đặt bất cứ khi nào sẵn sàng.
-* **Nút "Thu hồi ổ X":** Tiện ích hỗ trợ dọn dẹp và thu hồi lại không gian phân vùng tạm thời phát sinh trong quá trình thiết lập, gộp lại dung lượng cho ổ đĩa trước đó.
+Ở bước cuối cùng, hãy kiểm tra kỹ 4 thẻ tóm tắt cấu hình:
+* **Bộ cài Windows (Windows Installation Media):** Tệp ISO, Phiên bản, Driver, Unattend.
+* **Đích cài đặt (Installation Target):** Ổ đĩa, Phân vùng EFI, Phân vùng Boot và trạng thái **Định dạng (Format)** *(nếu bật sẽ hiển thị cảnh báo đỏ `Có — xóa dữ liệu`)*.
+* **Tùy chỉnh thiết lập (Custom Setup):** Ngôn ngữ, Khu vực, Tên máy, Wi-Fi.
+* **Tùy chọn WSAP (WSAP Options):** Tự khởi động lại, Boot Menu, số app Bloatware sẽ gỡ và các tùy chọn khác.
+
+<Steps>
+1. Đọc kỹ hộp cảnh báo màu cam **Lưu ý quan trọng trước khi cài đặt Windows**.
+2. Đánh dấu tick vào ô xác nhận **"Tôi đã kiểm tra kỹ phiên bản Windows, ổ đĩa và phân vùng đích..."**.
+3. Nhấn nút **Start** ở góc dưới bên phải để bắt đầu chuẩn bị môi trường cài đặt.
+4. Sau khi hoàn tất bước chuẩn bị, máy sẽ tự khởi động lại (hoặc bạn tự khởi động lại) để tự động tiến hành cài đặt Windows.
+</Steps>
+
+---
+
+## Thông tin Tác giả, Bản quyền & Nhận diện chính chủ
+
+* **Tên gọi:** **WSAP — Windows Setup Automatic Protocol**
+* **Tác giả & Đơn vị sáng tạo:** **Lê Minh Đức** — **Zịt's Tech Lab**
+* **Phiên bản ra mắt đầu tiên:** **HyperLis v1.0.0 Chính thức** (ngày **14/03/2026**)
+* **Giấy phép áp dụng:** **HyperLis Source-Available License v1.0 (HSAL-1.0)** — Copyright © 2026 Zịt's Tech Lab. All rights reserved.
+* **Kênh phân phối chính thức duy nhất:**
+  * Website tài liệu & tải xuống: [https://zittechlab.com/](https://zittechlab.com/)
+  * Kho mã nguồn GitHub: [https://github.com/ZitTechLab/HyperLis](https://github.com/ZitTechLab/HyperLis)
+  * Cộng đồng & Liên hệ bản quyền thương mại: [Facebook Zịt's Tech Lab](https://www.facebook.com/ZitTechLab/)

@@ -73,7 +73,7 @@
 
 ```bash
 # 1. Clone repo về máy
-git clone https://github.com/tuanhaii26/HyperLis_Documentation.git
+git clone https://github.com/ZitTechLab/HyperLis_Documentation.git
 cd HyperLis_Documentation
 
 # 2. Cài đặt thư viện
@@ -94,5 +94,5 @@ git push origin main
 ## 6. CƠ CHẾ TỰ ĐỘNG TRIỂN KHAI (CI/CD)
 
 - Sau khi Commit / Push lên nhánh `main`, GitHub Actions (`deploy.yml`) sẽ tự động biên dịch và cập nhật website tại:
-  `https://tuanhaii26.github.io/HyperLis_Documentation/`
+  `https://zittechlab.github.io/HyperLis_Documentation/` (hoặc tên miền `https://zittechlab.com/`)
 - Quá trình diễn ra tự động hoàn toàn trong vòng **1 - 2 phút**.

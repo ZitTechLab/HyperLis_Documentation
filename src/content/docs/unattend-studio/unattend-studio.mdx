@@ -1,0 +1,104 @@
+---
+title: Unattend Studio
+description: Công cụ trực quan giúp tạo, nhập, kiểm tra hợp lệ theo chuẩn autounattend.xsd và xuất tệp cấu hình cài đặt Windows tự động autounattend.xml cho Windows 10 và Windows 11.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+**Unattend Studio** (nằm trong nhóm **Công cụ nâng cao**) là trình thiết kế tệp trả lời cài đặt tự động `autounattend.xml` dành cho Windows 10 và Windows 11. Bạn có thể tự do lựa chọn từng nhóm thiết lập, nhập lại tệp XML có sẵn để chỉnh sửa, dùng preset gợi ý và kiểm tra tính hợp lệ trước khi xuất tệp để sử dụng với [**WSAP**](/wsap/wsap/) hoặc [**USB Boot**](/usb-boot/usb-boot/).
+
+## 1. Hình ảnh giao diện
+
+<Screenshot 
+  src="/images/hyperlis/unattend-studio/unattend-studio-01.png" 
+  alt="Giao diện Unattend Studio - Màn hình Danh mục và Preset nhanh" 
+  caption="Màn hình Danh mục: Nhập AutoUnattend.xml có sẵn, chọn Preset nhanh và bật các nhóm chủ đề"
+/>
+
+## 2. Quy trình 3 bước & Tính năng hỗ trợ nhanh
+
+Thanh tiến trình trên màn hình chính mô tả luồng làm việc gọn nhẹ:
+1. **Chọn nhóm chủ đề:** Tick chọn các nhóm cấu hình bạn muốn đưa vào tệp `autounattend.xml`. Khi bật một nhóm, các tính năng con bên trong sẽ tự động được nạp vào Workspace và đánh dấu sẵn.
+2. **Bật / tắt tính năng trong Workspace:** Chuyển sang Workspace để bỏ tick những mục không cần hoặc tinh chỉnh sâu từng giá trị.
+3. **Preview & xuất cấu hình:** Kiểm tra tổng thể, xem mã XML, mô phỏng bố cục Desktop/Taskbar và đối chiếu lỗi hợp lệ trước khi xuất tệp.
+
+### Nhập AutoUnattend.xml có sẵn
+* Nhấn nút **Nhập AutoUnattend.xml (Import AutoUnattend.xml)** để mở tệp `.xml` đã có từ trước.
+* Hệ thống sẽ tự động phân tích nội dung tệp, nhận diện các nhóm chủ đề và khôi phục các thiết lập chi tiết vào Workspace để bạn tiếp tục chỉnh sửa.
+
+### Preset nhanh cho người mới (Quick starter presets)
+Nếu chưa quen với các tham số của Windows Setup, bạn có thể áp dụng nhanh 1 trong 4 preset gợi ý rồi tinh chỉnh lại sau:
+* **Không chọn (None):** Xóa toàn bộ lựa chọn để cấu hình thủ công từ đầu.
+* **Windows 11 sạch chuẩn (Clean Windows 11):** Cài Windows 11 sạch, bỏ qua OOBE/Microsoft Account, hiện đuôi file, hạn chế Telemetry, tắt tìm kiếm Bing và gỡ các ứng dụng rác gợi ý.
+* **Máy yếu / Không TPM (Low-end PC / Bypass TPM):** Bật sẵn Bypass TPM 2.0/Secure Boot/RAM, chặn BitLocker tự động, tắt Widgets, ưu tiên hiệu ứng hiệu năng, bỏ qua kiểm tra mạng (BypassNRO) và tự đăng nhập Admin.
+* **Văn phòng / Triển khai nhanh (Office / Quick Deploy):** Đặt tên máy ngẫu nhiên, tự động đăng nhập Admin, mật khẩu không hết hạn, bật menu chuột phải cổ điển và hiện đuôi file để triển khai nhanh nhiều máy.
+
+---
+
+## 3. Chi tiết 8 Nhóm chủ đề (24 Tính năng)
+
+| Nhóm chủ đề | Các tính năng & Tùy chọn chính bên trong |
+| :--- | :--- |
+| **1. Ngôn ngữ & khu vực** | • **Ngôn ngữ hiển thị Windows** (`en-US`, đa ngôn ngữ theo ISO).<br/>• **Khu vực, bàn phím & vị trí**: Định dạng ngày giờ (`vi-VN`), bàn phím chính và hỗ trợ thêm tối đa 3 bàn phím/ngôn ngữ, GeoLocation.<br/>• **Múi giờ (Time Zone)**: Mặc định Việt Nam `SE Asia Standard Time (UTC+07:00)`. |
+| **2. Windows Setup & ổ đĩa** | • **Kiến trúc CPU**: `amd64`, `x86` hoặc `arm64`.<br/>• **Phân vùng & Đích cài Windows**: Hỏi thủ công (An toàn), Tự động xóa đĩa & chia phân vùng GPT/MBR (EFI, Recovery, CompactOS), hoặc Script Diskpart tùy chỉnh.<br/>• **Edition, Product Key & WinPE**: Chọn Edition khi cài, lấy key từ BIOS/UEFI, dùng Generic Key, chọn theo WIM Index, nhập key 25 ký tự, tắt Defender/8.3/Verify trong WinPE và cấu hình Pagefile. |
+| **3. Tài khoản & OOBE** | • **Màn hình OOBE & Quyền riêng tư**: Tắt theo dõi/quảng cáo (`ProtectYourPC`), ẩn màn hình tài khoản Microsoft (`BypassNRO`), bỏ qua bước Wi-Fi OOBE.<br/>• **Danh sách Tài khoản cục bộ**: Thêm 1 hoặc nhiều tài khoản Local (*Username, Display Name, Password, Administrators/Users*).<br/>• **Tự động đăng nhập & Chính sách mật khẩu**: AutoLogon, bật Administrator ẩn, mã hóa mật khẩu trong XML (`ObscurePasswords`), mật khẩu không hết hạn và không khóa khi nhập sai. |
+| **4. Giao diện & Explorer** | • **Tên máy tính, Chủ đề & Hình nền**: Đặt tên máy cố định/ngẫu nhiên/hỏi khi cài, Dark/Light Mode, màu nhấn Accent, trong suốt và hình nền đơn sắc.<br/>• **Taskbar, Start Menu & Hiệu ứng**: Căn trái/giữa Taskbar, kiểu ô Search, ẩn Task View/Widgets, hiện toàn bộ icon khay hệ thống, nút *End Task*, làm sạch Start Pins/Taskbar mặc định, hiệu ứng hình ảnh.<br/>• **File Explorer, Chuột & Icon Desktop**: Hiện đuôi file, file ẩn, menu chuột phải kiểu Win 10, mở thẳng *This PC*, tắt gia tốc chuột, bật các icon *This PC, Recycle Bin, User Files, Control Panel, Network*. |
+| **5. Hệ thống & bảo mật** | • **Bypass TPM, BitLocker & Phần cứng**: Bypass TPM 2.0/Secure Boot/RAM, ngăn tự mã hóa BitLocker (`PreventDeviceEncryption`), tắt Core Isolation (VBS), tắt Sticky Keys.<br/>• **Quyền riêng tư, UAC & Quyền hệ thống**: Hạn chế Telemetry, tắt Bing Search, tùy chọn UAC/SmartScreen, bật PowerShell `RemoteSigned`, Long Paths (`>260` ký tự), bật RDP, chặn `DisableWPBT`, tắt Last Access và bật Process Audit.<br/>• **Windows Update & Tối ưu nguồn/đĩa**: Tạm chặn Windows Update, ngăn tự khởi động lại khi đang đăng nhập, tắt Fast Startup, tắt System Restore, tự xóa `Windows.old`, tắt âm thanh hệ thống, bật sẵn `NumLock`. |
+| **6. Wi-Fi & kết nối** | • **Kết nối Wi-Fi tự động (WLAN Profile)**: Hỏi khi cài, bỏ qua Wi-Fi, hoặc nhúng sẵn SSID, chuẩn bảo mật (`WPA2-Personal`, `WPA3-Personal`, `Open`), mật khẩu và tùy chọn mạng ẩn.<br/>• **Tham gia Workgroup**: Cấu hình tên Workgroup (`WORKGROUP`).<br/>• **Bỏ qua yêu cầu mạng trong OOBE (BypassNRO)**. |
+| **7. Ứng dụng mặc định** | • **Gỡ Bloatware UWP mặc định**: Danh sách chi tiết các app UWP/Capabilities kèm nút chọn nhanh gợi ý.<br/>• **OneDrive & Quảng cáo hệ thống**: Gỡ OneDrive tích hợp, tắt gợi ý cài app quảng cáo, chặn tự cài app từ OEM.<br/>• **Microsoft Edge & Office Hub**: Gỡ quảng cáo Office 365 Hub, ẩn Edge First Run, tắt Edge Startup Boost, cho phép gỡ Edge và xóa shortcut Edge trên Desktop. |
+| **8. Scripts & lệnh** | • **Danh sách Scripts đa giai đoạn**: Chạy lệnh `.cmd`, `.ps1`, `.reg`, `.vbs` theo 4 giai đoạn (*System*, *DefaultUser*, *UserOnce*, *FirstLogon*).<br/>• **Tùy chọn thực thi Script & Máy ảo (VM)**: Ẩn cửa sổ PowerShell khi chạy nền, Restart Explorer sau script, và tự cài Guest Tools cho *VMware, VirtualBox, VirtIO (QEMU/KVM), Parallels*.<br/>• **PowerShell Script bổ sung nhanh**: Ô dán nhanh khối lệnh PowerShell chạy ở *FirstLogon*. |
+
+---
+
+## 4. Workspace tinh chỉnh & Xem trước XML
+
+<Screenshot 
+  src="/images/hyperlis/unattend-studio/unattend-studio-02.png" 
+  alt="Giao diện Workspace tinh chỉnh chi tiết trong Unattend Studio" 
+  caption="Workspace tinh chỉnh: Bật/tắt từng tính năng con, xem trước đoạn XML riêng hoặc mở bảng cấu hình chi tiết"
+/>
+
+Trong màn hình **Workspace tinh chỉnh**:
+* Mỗi tính năng hiển thị nhãn pass thực thi (`windowsPE`, `specialize`, `oobeSystem`,...) và nút **Xem trước (Preview)** để xem nhanh đoạn XML riêng của mục đó, cùng nút **Tinh chỉnh / Thu gọn** để sửa thông số chi tiết.
+* Bạn có thể bấm **+ Thêm / bỏ nhóm** bất kỳ lúc nào để quay lại màn hình Danh mục bật hoặc tắt thêm nhóm chủ đề.
+
+### Cửa sổ Xem trước cấu hình (Preview Unattend Configuration)
+
+Nhấn nút **Xem trước XML (Preview XML)** trên thanh tiêu đề để mở cửa sổ kiểm tra toàn diện với **5 tab**:
+
+<Screenshot 
+  src="/images/hyperlis/unattend-studio/unattend-studio-03.png" 
+  alt="Cửa sổ Preview Unattend Configuration - Tab Tổng quan và trạng thái kiểm tra XSD" 
+  caption="Tab Tổng quan (Overview): Hiển thị tóm tắt cấu hình và trạng thái kiểm tra hợp lệ theo schema autounattend.xsd"
+/>
+
+<Screenshot 
+  src="/images/hyperlis/unattend-studio/unattend-studio-04.png" 
+  alt="Cửa sổ Preview Unattend Configuration - Tab Thay đổi" 
+  caption="Tab Thay đổi (Changes): Liệt kê toàn bộ các thiết lập đã được tùy biến so với mặc định"
+/>
+
+1. **Tổng quan (Overview):** Tóm tắt phiên bản Windows, ngôn ngữ/múi giờ, tài khoản/OOBE, giao diện/Taskbar, số app Bloatware gỡ bỏ, scripts và hộp thông báo **Trạng thái kiểm tra hợp lệ (Validation Status)** theo chuẩn `autounattend.xsd`.
+2. **Mã XML (XML preview):** Hiển thị toàn bộ nội dung tệp `autounattend.xml` được sinh ra kèm nút **Sao chép XML (Copy XML)**.
+3. **Desktop:** Xem trước trực quan mô phỏng vị trí căn lề Taskbar (Trái hoặc Giữa).
+4. **Thay đổi (Changes):** Liệt kê rõ ràng từng cặp *Danh mục · Tính năng : Giá trị* đã thay đổi.
+5. **Kiểm tra (Validation):** Hiển thị các cảnh báo, lỗi xung đột cấu hình (nếu có) hoặc thông báo đạt chuẩn để bạn sửa trước khi xuất tệp.
+
+---
+
+## 5. Hướng dẫn tạo và sử dụng tệp autounattend.xml
+
+<Steps>
+1. Mở HyperLis và chọn **Công cụ nâng cao > Unattend Studio**.
+2. Chọn nhanh một **Preset gợi ý**, nhập tệp `AutoUnattend.xml` có sẵn, hoặc tự tick các **Nhóm chủ đề** cần cấu hình.
+3. Nhấn **Mở Workspace** ở góc dưới bên phải để rà soát và tinh chỉnh từng thông số chi tiết.
+4. Nhấn **Xem trước XML** trên thanh tiêu đề để kiểm tra trạng thái hợp lệ `autounattend.xsd` (đảm bảo không có lỗi đỏ).
+5. Nhấn **Xuất autounattend.xml** để lưu tệp về máy, sau đó nạp tệp này vào ô **Select file Unattend** trong [**WSAP**](/wsap/wsap/) hoặc chép vào thư mục gốc của USB cài Windows ([**USB Boot**](/usb-boot/usb-boot/)).
+</Steps>
+
+<Aside type="caution" title="Cảnh báo quan trọng khi cấu hình phân vùng & tài khoản">
+* Ở mục **Phân vùng & Đích cài Windows**, nếu bạn chuyển từ chế độ *Hỏi thủ công khi cài (An toàn)* sang *Tự động xóa đĩa & chia phân vùng* hoặc *Script Diskpart*, Windows Setup sẽ **tự động xóa sạch toàn bộ dữ liệu** trên ổ đĩa đích mà không hỏi lại.
+* Nếu tạo **Tài khoản cục bộ**, phải có ít nhất một tài khoản thuộc nhóm **Administrators** và tên đăng nhập không được trùng với tên máy tính (`ComputerName`).
+</Aside>
+

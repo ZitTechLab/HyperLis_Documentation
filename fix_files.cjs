@@ -2,7 +2,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const repoBase = 'https://raw.githubusercontent.com/tuanhaii26/HyperLis_Documentation/main/';
+const repoBase = 'https://raw.githubusercontent.com/ZitTechLab/HyperLis_Documentation/main/';
 const files = [
   'src/data/changelog.json',
   'src/content/docs/manage-license/manage-license.mdx',

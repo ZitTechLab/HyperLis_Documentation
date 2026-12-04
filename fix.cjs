@@ -186,10 +186,12 @@ const tabConfigs = {
   'network': { name: 'Mạng (Network)', img: 'network-01.png' },
   'usb-boot': { name: 'USB Boot', img: 'usb-boot-01.png' },
   'hardware-info': { name: 'Phần cứng (Hardware)', img: 'hardware-01.png' },
+  'storage-analyzer': { name: 'Phân tích ổ đĩa (SSA)', img: 'storage-analyzer-01.png' },
   'manage-license': { name: 'QL Bản quyền (Manage License)', img: 'license-01.png' },
   'convert-skus': { name: 'Đổi phiên bản (Convert SKUs)', img: 'convert-skus-01.png' },
   'office-setup': { name: 'Cài đặt Office (Office Setup)', img: 'office-setup-01.png' },
   'extend-features': { name: 'Tính năng khác (Extend Features)', img: 'extend-features-01.png' },
+  'unattend-studio': { name: 'Unattend Studio', img: 'unattend-studio-01.png' },
   'wsap': { name: 'WSAP', img: 'wsap-01.png' },
   'errors': { name: 'Sửa lỗi (Errors)', img: 'printer-repair-01.png' },
   'settings': { name: 'Cài đặt (Settings)', img: 'settings-01.png' }
@@ -200,8 +202,8 @@ const validDocTabs = Object.keys(tabConfigs);
 const preserveImgFolders = [
   'getting-started', 'dashboard', 'general', 'windows', 'uwp-apps', 'startup-apps',
   'download', 'downloads', 'cleaning', 'cleanup', 'network',
-  'usb-boot', 'hardware-info', 'hardware', 'manage-license', 'license',
-  'convert-skus', 'office-setup', 'extend-features', 'wsap',
+  'usb-boot', 'hardware-info', 'hardware', 'storage-analyzer', 'manage-license', 'license',
+  'convert-skus', 'office-setup', 'extend-features', 'unattend-studio', 'wsap',
   'errors', 'printer-repair', 'windows-repair', 'settings', '404'
 ];
 

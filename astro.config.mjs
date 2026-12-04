@@ -74,108 +74,75 @@ export default defineConfig({
                 ],
             },
             {
-                label: 'Chung',
+                label: 'Tối ưu hóa',
                 items: [
-                    { label: 'Hệ thống', slug: 'general/system' },
-                    { label: 'Ứng dụng', slug: 'general/apps' },
-                    { label: 'Quyền riêng tư', slug: 'general/privacy' },
-                    { label: 'Ổ đĩa', slug: 'general/disk-drives' },
+                    {
+                        label: 'Chung',
+                        items: [
+                            { label: 'Hệ thống', slug: 'general/system' },
+                            { label: 'Ứng dụng', slug: 'general/apps' },
+                            { label: 'Quyền riêng tư', slug: 'general/privacy' },
+                            { label: 'Ổ đĩa', slug: 'general/disk-drives' },
+                        ],
+                    },
+                    {
+                        label: 'Windows',
+                        items: [
+                            { label: 'Hệ thống', slug: 'windows/system' },
+                            { label: 'Quyền riêng tư', slug: 'windows/privacy' },
+                            { label: 'Chơi game', slug: 'windows/gaming' },
+                            { label: 'Chế độ nguồn', slug: 'windows/power-plan' },
+                            { label: 'Cập nhật Windows (Windows Update)', slug: 'windows/windows-update' },
+                            { label: 'Thanh tác vụ', slug: 'windows/taskbar' },
+                            { label: 'Quản lý AI trên trình duyệt', slug: 'windows/browser-ai' },
+                            { label: 'Mở rộng', slug: 'windows/extras' },
+                            { label: 'Tinh chỉnh nâng cao', slug: 'windows/advanced-tweaking' },
+                        ],
+                    },
+                    { label: 'Khởi chạy', slug: 'startup-apps/startup-apps' },
+                    { label: 'Dọn dẹp', slug: 'cleaning/cleaning' },
+                    {
+                        label: 'Mạng',
+                        items: [
+                            { label: 'Thông tin card mạng (NIC)', slug: 'network/network-information' },
+                            { label: 'Đổi DNS & Quản lý DNS', slug: 'network/dns-management' },
+                            { label: 'Tối ưu hóa mạng', slug: 'network/network-optimization' },
+                            { label: 'Kiểm tra Ping & Độ trễ', slug: 'network/ping-tool' },
+                        ],
+                    },
                 ],
             },
             {
-                label: 'Windows',
+                label: 'Ứng dụng & Phần mềm',
                 items: [
-                    { label: 'Hệ thống', slug: 'windows/system' },
-                    { label: 'Quyền riêng tư', slug: 'windows/privacy' },
-                    { label: 'Chơi game', slug: 'windows/gaming' },
-                    { label: 'Chế độ nguồn', slug: 'windows/power-plan' },
-                    { label: 'Cập nhật Windows (Windows Update)', slug: 'windows/windows-update' },
-                    { label: 'Thanh tác vụ', slug: 'windows/taskbar' },
-                    { label: 'Quản lý AI trên trình duyệt', slug: 'windows/browser-ai' },
-                    { label: 'Mở rộng', slug: 'windows/extras' },
-                    { label: 'Tinh chỉnh nâng cao', slug: 'windows/advanced-tweaking' },
-                ],
-            },
-            {
-                label: 'Ứng dụng UWP',
-                items: [
+                    { label: 'Cài đặt ứng dụng (Tải xuống)', slug: 'download/download' },
+                    { label: 'Cài đặt Microsoft Office', slug: 'office-setup/office-setup' },
                     { label: 'Ứng dụng UWP', slug: 'uwp-apps/uwp-apps' },
                 ],
             },
             {
-                label: 'Khởi chạy',
-                items: [
-                    { label: 'Khởi chạy', slug: 'startup-apps/startup-apps' },
-                ],
-            },
-            {
-                label: 'Tải xuống',
-                items: [
-                    { label: 'Tải xuống', slug: 'download/download' },
-                ],
-            },
-            {
-                label: 'Dọn dẹp',
-                items: [
-                    { label: 'Dọn dẹp', slug: 'cleaning/cleaning' },
-                ],
-            },
-            {
-                label: 'Mạng',
-                items: [
-                    { label: 'Thông tin card mạng (NIC)', slug: 'network/network-information' },
-                    { label: 'Đổi DNS & Quản lý DNS', slug: 'network/dns-management' },
-                    { label: 'Tối ưu hóa mạng', slug: 'network/network-optimization' },
-                    { label: 'Kiểm tra Ping & Độ trễ', slug: 'network/ping-tool' },
-                ],
-            },
-            {
-                label: 'USB Boot',
-                items: [
-                    { label: 'USB Boot', slug: 'usb-boot/usb-boot' },
-                ],
-            },
-            {
-                label: 'Phần cứng',
-                items: [
-                    { label: 'Phần cứng', slug: 'hardware-info/hardware-info' },
-                ],
-            },
-            {
-                label: 'Quản lý bản quyền',
-                items: [
-                    { label: 'Quản lý bản quyền', slug: 'manage-license/manage-license' },
-                ],
-            },
-            {
-                label: 'Đổi phiên bản',
-                items: [
-                    { label: 'Đổi phiên bản Windows', slug: 'convert-skus/convert-skus' },
-                ],
-            },
-            {
-                label: 'Cài đặt Office',
-                items: [
-                    { label: 'Cài đặt Microsoft Office', slug: 'office-setup/office-setup' },
-                ],
-            },
-            {
-                label: 'Tính năng khác',
-                items: [
-                    { label: 'Tính năng khác', slug: 'extend-features/extend-features' },
-                ],
-            },
-            {
-                label: 'WSAP',
+                label: 'Sửa lỗi & Khôi phục',
                 items: [
                     { label: 'Cài đặt Windows tự động (WSAP)', slug: 'wsap/wsap' },
+                    { label: 'USB Boot', slug: 'usb-boot/usb-boot' },
+                    { label: 'Sửa lỗi máy in', slug: 'errors/printer-errors' },
+                    { label: 'Sửa lỗi Windows', slug: 'errors/windows-errors' },
                 ],
             },
             {
-                label: 'Sửa lỗi',
+                label: 'Phần cứng & Hệ thống',
                 items: [
-                    { label: 'Sửa lỗi máy in', slug: 'errors/printer-errors' },
-                    { label: 'Sửa lỗi Windows', slug: 'errors/windows-errors' },
+                    { label: 'Phần cứng', slug: 'hardware-info/hardware-info' },
+                    { label: 'Phân tích ổ đĩa (SSA)', slug: 'storage-analyzer/storage-analyzer' },
+                ],
+            },
+            {
+                label: 'Công cụ nâng cao',
+                items: [
+                    { label: 'Quản lý bản quyền', slug: 'manage-license/manage-license' },
+                    { label: 'Đổi phiên bản Windows', slug: 'convert-skus/convert-skus' },
+                    { label: 'Tính năng khác', slug: 'extend-features/extend-features' },
+                    { label: 'Unattend Studio', slug: 'unattend-studio/unattend-studio' },
                 ],
             },
             {

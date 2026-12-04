@@ -1,0 +1,88 @@
+---
+title: Phân tích ổ đĩa (SSA)
+description: Phân tích dung lượng thông minh và trực quan hóa ổ đĩa bằng thuật toán BFS đa luồng với 3 chế độ xem Tổng quan, Khám phá và Treemap.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+**SSA - Storage Space Analyzer** (nằm trong nhóm **Phần cứng & Hệ thống**) là công cụ quét và trực quan hóa không gian lưu trữ ổ đĩa tốc độ cao, giúp bạn xác định nhanh những thư mục hoặc tệp tin đang chiếm nhiều dung lượng nhất trên máy tính.
+
+## 1. Hình ảnh giao diện
+
+<Screenshot 
+  src="/images/hyperlis/storage-analyzer/storage-analyzer-01.png" 
+  alt="Giao diện Storage Space Analyzer - Tab Tổng quan (Overview)" 
+  caption="Tab Tổng quan (Overview): Thẻ thống kê, thanh phân bổ định dạng, biểu đồ Donut và thư mục lớn nhất"
+/>
+
+## 2. Cơ chế hoạt động & Điểm nổi bật
+
+* **Thuật toán quét BFS đa luồng:** Tự động tận dụng nhiều luồng CPU song song để lập chỉ mục hàng trăm nghìn tệp và thư mục trong thời gian ngắn.
+* **Đo dung lượng cấp phát thực tế trên đĩa:** Sử dụng Windows API (`GetCompressedFileSizeW`) và căn chỉnh kích thước cluster NTFS để tính chính xác dung lượng thực sự bị chiếm dụng (kể cả tệp nén/sparse file), đồng thời loại trừ các tệp đám mây chưa tải xuống máy (như OneDrive *Files On-Demand* placeholder) để tránh báo sai dung lượng.
+* **Quét linh hoạt ổ đĩa hoặc thư mục lẻ:** Hỗ trợ chọn quét toàn bộ phân vùng (`C:`, `D:`, `E:`,...) hoặc chọn bất kỳ thư mục cụ thể nào để phân tích chuyên sâu.
+* **Xuất báo cáo CSV:** Cho phép xuất toàn bộ danh sách mục đã quét (ID, tên, đường dẫn, dung lượng bytes, loại, danh mục) sang tệp `.csv` chuẩn UTF-8 để mở bằng Microsoft Excel.
+
+## 3. Thanh công cụ & Chỉ số tổng quan
+
+Phía trên khu vực hiển thị gồm 3 phần thông tin trực quan:
+
+1. **Thanh điều khiển & Hành động:**
+   * **Hộp chọn ổ đĩa / thư mục:** Chọn ổ đĩa cần quét (mặc định là ổ hệ thống `C:`) hoặc chọn mục **Chọn thư mục tùy chỉnh** để duyệt một thư mục bất kỳ.
+   * **Nút Quét ổ đĩa (Scan Drive):** Bắt đầu quá trình quét. Trong lúc quét sẽ hiển thị tiến trình trực tiếp và có thể hủy bất kỳ lúc nào.
+   * **Nút Xuất CSV (Export CSV):** Lưu kết quả phân tích hiện tại ra tệp `.csv` có đặt tên theo thời gian quét.
+   * **Ô tìm kiếm & Nút Đặt lại (Reset):** Lọc nhanh tệp hoặc thư mục theo tên ngay trên kết quả đã quét, hoặc nhấn **Đặt lại** để đưa chế độ xem về gốc.
+2. **4 Thẻ thống kê nhanh:**
+   * **TỔNG DUNG LƯỢNG (Total Capacity):** Tổng dung lượng của phân vùng đang chọn.
+   * **ĐÃ SỬ DỤNG (Used Space):** Dung lượng đã dùng và tỷ lệ phần trăm chiếm dụng.
+   * **CÒN TRỐNG (Free Space):** Dung lượng khả dụng còn lại cho tệp mới.
+   * **MỤC ĐÃ ĐÁNH CHỈ MỤC (Indexed Items):** Tổng số tệp và thư mục đã được quét.
+3. **Thanh phân bổ dung lượng (Storage distribution):** Biểu đồ dải màu phân chia không gian lưu trữ theo **6 nhóm định dạng** (*Hệ thống & Windows*, *Ứng dụng*, *Hình ảnh & Video*, *Tệp nén & Tệp ảnh đĩa*, *Tài liệu & Mã nguồn*, *Khác*) kèm phần *Trống*.
+
+## 4. Ba chế độ xem phân tích
+
+### Tab 1: Tổng quan (Overview)
+* **Chi tiết phân bổ dung lượng (Storage breakdown):** Liệt kê dung lượng cụ thể và thanh tỷ lệ cho từng nhóm định dạng.
+* **Tổng quan nhanh (At a glance):** Biểu đồ hình vòng (Donut chart) thể hiện tỷ lệ giữa phần đã sử dụng và phần còn trống.
+* **Thư mục lớn nhất (Largest folders):** Bảng xếp hạng các thư mục cấp cao nhất chiếm nhiều dung lượng nhất kèm tỷ lệ `%` trên tổng ổ đĩa và nút **Xem trong Explorer →**.
+* **Gợi ý thông minh (Smart suggestions):** Hướng dẫn chuyển nhanh sang chế độ **Treemap** để phát hiện tức thì các khối tệp ngoại cỡ.
+
+### Tab 2: Khám phá (Explorer)
+
+<Screenshot 
+  src="/images/hyperlis/storage-analyzer/storage-analyzer-02.png" 
+  alt="Giao diện Storage Space Analyzer - Tab Khám phá (Explorer)" 
+  caption="Tab Khám phá (Explorer): Cây thư mục bên trái và bảng danh sách sắp xếp theo dung lượng giảm dần"
+/>
+
+* **Cây thư mục (Folder tree - Bên trái):** Duyệt cấu trúc thư mục phân cấp kèm tổng dung lượng hiển thị ngay bên cạnh mỗi nhánh.
+* **Nội dung thư mục (Directory contents - Bên phải):**
+  * Hiển thị thanh điều hướng **Breadcrumbs** và nút **↑ Lên một cấp (Up one level)**.
+  * Sắp xếp tự động theo cột **Dung lượng ↓** giảm dần, hiển thị tên, loại, và thanh **Tỷ lệ kích thước** trực quan.
+  * **Nhấp đúp** vào thư mục để đi sâu vào bên trong.
+  * **Chuột phải** lên một mục bất kỳ để **Mở trong Windows Explorer** (tự động chọn sẵn tệp/thư mục đó) hoặc **Sao chép đường dẫn (Copy Path)**.
+
+### Tab 3: Treemap (Bản đồ dung lượng trực quan)
+
+<Screenshot 
+  src="/images/hyperlis/storage-analyzer/storage-analyzer-03.png" 
+  alt="Giao diện Storage Space Analyzer - Tab Treemap" 
+  caption="Tab Treemap: Bản đồ khối tỷ lệ thuận với dung lượng và bảng Chi tiết mục bên phải"
+/>
+
+* **Bản đồ khối Squarified Treemap:** Diện tích mỗi ô hình chữ nhật tỷ lệ thuận với dung lượng thực tế mà tệp hoặc thư mục đó chiếm trên đĩa, giúp nhìn thấy ngay những thành phần lớn nhất chỉ trong một ánh nhìn.
+* **Điều hướng trực quan:** Nhấp chọn một khối để xem thông tin chi tiết ở bảng **Chi tiết mục (Item details)** bên phải (tên, dung lượng, định dạng/nhóm, tỷ lệ so với thư mục cha, số mục con) và dùng nút **Mở trong Windows Explorer** để xử lý; **nhấp đúp** vào ô thư mục để đào sâu vào thư mục con, hoặc dùng nút **← Quay lại** / **Gốc (Root)** để quay về.
+
+## 5. Hướng dẫn sử dụng nhanh
+
+<Steps>
+1. Mở HyperLis và chọn **Phần cứng & Hệ thống > Phân tích ổ đĩa (SSA)**.
+2. Chọn ổ đĩa cần kiểm tra ở góc trên bên trái (hoặc chọn thư mục tùy chỉnh).
+3. Nhấn nút **Quét ổ đĩa (Scan Drive)** và chờ quá trình quét BFS đa luồng hoàn tất.
+4. Xem tổng quan ở tab **Tổng quan**, chuyển sang **Khám phá** hoặc **Treemap** để tìm các tệp/thư mục dư thừa dung lượng lớn, sau đó chuột phải chọn **Mở trong Windows Explorer** để kiểm tra và dọn dẹp thủ công.
+</Steps>
+
+<Aside type="caution" title="Lưu ý an toàn khi dọn dẹp dữ liệu">
+SSA là công cụ **chỉ đọc và phân tích** — phần mềm không tự ý xóa dữ liệu của bạn. Khi mở vị trí tệp trong Windows Explorer để xóa thủ công, tuyệt đối không xóa các thư mục/tệp hệ thống quan trọng như `C:\Windows`, `Program Files`, `WinSxS`, `hiberfil.sys` hoặc `$Recycle.Bin` bằng tay; hãy dùng tab [**Dọn dẹp (Cleaning)**](/cleaning/cleaning/) của HyperLis để xóa rác hệ thống an toàn.
+</Aside>
+
